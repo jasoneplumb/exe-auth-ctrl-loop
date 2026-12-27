@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/jasoneplumb/exe-auth-ctrl-loop/security/advisories/new
+    about: >-
+      Report a way around the authority boundary privately through GitHub's
+      vulnerability reporting, not in a public issue. SECURITY.md states
+      what is in scope.

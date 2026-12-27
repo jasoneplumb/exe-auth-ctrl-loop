@@ -1,0 +1,57 @@
+name: Bug report
+description: Report a defect in the controller, gateway, providers, examples or tooling
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        If the defect lets a handler run without a valid, unexpired,
+        single-use capability, or bypasses any other invariant listed in
+        SECURITY.md, do not file it here. Use private vulnerability
+        reporting instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what did you expect?
+      description: The observed behavior and the behavior you expected instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected component
+      options:
+        - controller / policy
+        - gateway / capabilities
+        - ledger / store
+        - providers (OpenAI, Claude)
+        - MCP extension
+        - examples / experiments
+        - docs
+    validations:
+      required: true
+  - type: textarea
+    id: repro-steps
+    attributes:
+      label: Reproduction steps
+      description: >-
+        Exact commands, in order. A failing offline test is best; tests must
+        not call external APIs (see CONTRIBUTING.md).
+      placeholder: |
+        1. pip install -e ".[dev]"
+        2. pytest tests/test_gateway.py -k ...
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit or release
+      description: The commit hash or release tag you tested.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Python version and OS
+      placeholder: Python 3.13, macOS 15
